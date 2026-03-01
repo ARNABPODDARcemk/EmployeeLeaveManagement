@@ -1,0 +1,68 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var role = Context.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Employee Leave</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div class="bg-dark text-white p-3" style="width:250px; min-height:100vh;">
+            <h4 class="text-center mb-4">ELMS</h4>
+
+            @if (role == "Admin")
+            {
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Admin" asp-action="ManageEmployees">Employees</a>
+
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Admin" asp-action="LeaveRequests">Leave Requests</a>
+            }
+            else if (role == "Employee")
+            {
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Employee" asp-action="Dashboard">Dashboard</a>
+
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Leave" asp-action="Apply">Apply Leave</a>
+
+                <a class="btn btn-outline-light w-100 mb-2"
+                   asp-controller="Leave" asp-action="MyLeaves">My Leaves</a>
+            }
+
+            <hr />
+            <a class="btn btn-danger w-100"
+               asp-controller="Account" asp-action="Logout">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4 bg-light">
+            <h3 class="mb-4">@ViewData["Title"]</h3>
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Page-specific scripts -->
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

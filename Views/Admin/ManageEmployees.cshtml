@@ -1,0 +1,59 @@
+﻿@model List<EmployeeLeaveManagement.Models.Employee>
+@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Manage Employees";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Employees</h3>
+    <a asp-action="AddEmployee" class="btn btn-primary">
+        + Add Employee
+    </a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Total Leaves</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.User.Name</td>
+                <td>@emp.User.Email</td>
+                <td>@emp.Department</td>
+                <td>@emp.LeaveRequests.Count()</td>
+                <td>
+                    @if (emp.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="EditEmployee"
+                       asp-route-id="@emp.EmployeeId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="ToggleStatus"
+                       asp-route-id="@emp.EmployeeId"
+                       class="btn btn-secondary btn-sm">
+                        @(emp.IsActive ? "Deactivate" : "Activate")
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

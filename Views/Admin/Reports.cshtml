@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h4>Total</h4>
+            <h2>@ViewBag.Total</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h4>Pending</h4>
+            <h2>@ViewBag.Pending</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h4>Approved</h4>
+            <h2>@ViewBag.Approved</h2>
+        </div>
+    </div>
+</div>

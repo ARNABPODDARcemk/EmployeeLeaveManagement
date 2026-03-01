@@ -1,0 +1,33 @@
+﻿@model EmployeeLeaveManagement.Models.User
+@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="card shadow p-4 col-md-6">
+    <h4>Add Employee</h4>
+
+    <form asp-action="AddEmployee" method="post">
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Password</label>
+            <input asp-for="Password" type="password" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Department</label>
+            <input name="department" class="form-control" required />
+        </div>
+
+        <button class="btn btn-success">Save</button>
+        <a asp-action="ManageEmployees" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

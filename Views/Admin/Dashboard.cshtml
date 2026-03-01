@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Total Employees</h6>
+                <h3>@ViewBag.TotalEmployees</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Total Leaves</h6>
+                <h3>@ViewBag.TotalLeaves</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Pending</h6>
+                <h3 class="text-warning">@ViewBag.PendingLeaves</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Approved</h6>
+                <h3 class="text-success">@ViewBag.ApprovedLeaves</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Employees</h5>
+                <p class="card-text">Add, edit, deactivate employees.</p>
+                <a asp-controller="Admin" asp-action="ManageEmployees"
+                   class="btn btn-primary w-100">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Leave Requests</h5>
+                <p class="card-text">View and approve/reject leave requests.</p>
+                <a asp-controller="Admin" asp-action="LeaveRequests"
+                   class="btn btn-success w-100">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Reports</h5>
+                <p class="card-text">View overall leave statistics.</p>
+                <a asp-controller="Admin" asp-action="Reports"
+                   class="btn btn-warning w-100">Go</a>
+            </div>
+        </div>
+    </div>
+
+</div>
