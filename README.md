@@ -45,17 +45,24 @@ Password: emp123
 ## ⚙️ Setup Instructions
 
 1. Clone the repository
-2. Update connection string in `appsettings.json`
-3. Run migrations:
 
-```
+2. Update the connection string in **appsettings.json**
+
+3. Setup the database
+
+Option 1 (Recommended)
+Run the SQL script:
+
+Database/DatabaseScript.sql
+
+Option 2
+Use Entity Framework migrations:
+
 Update-Database
-```
 
 4. Run the application
-5. Default users are auto-seeded on first run
 
----
+Default users are auto-seeded on first run.
 
 ## 📌 Project Highlights
 
